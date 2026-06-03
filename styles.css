@@ -1,0 +1,174 @@
+/* ================================================================
+   UniNotice — Custom Stylesheet
+   Overrides & extensions on top of Bootstrap 5.3
+   ================================================================ */
+
+/* ── Root variables ─────────────────────────────────────────── */
+:root {
+    --brand-blue:   #0d6efd;
+    --brand-red:    #dc3545;
+    --card-radius:  14px;
+    --shadow-soft:  0 2px 12px rgba(0, 0, 0, 0.08);
+    --shadow-hover: 0 6px 24px rgba(0, 0, 0, 0.13);
+  }
+  
+  /* ── Base ───────────────────────────────────────────────────── */
+  body {
+    background-color: #f1f3f8;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    font-size: 0.925rem;
+    color: #2c2c3a;
+  }
+  
+  /* ── Navbar ─────────────────────────────────────────────────── */
+  .navbar {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  }
+  
+  .navbar-brand {
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  
+  /* ── Hero banner ────────────────────────────────────────────── */
+  .hero-banner {
+    background: linear-gradient(135deg, #e8f0fe 0%, #f0f4ff 100%);
+    border: 1px solid #c7d7fb;
+    border-radius: var(--card-radius);
+  }
+  
+  /* ── Cards ───────────────────────────────────────────────────── */
+  .notice-card,
+  .event-card {
+    border-radius: var(--card-radius) !important;
+    box-shadow: var(--shadow-soft) !important;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  
+  .notice-card:hover,
+  .event-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover) !important;
+  }
+  
+  /* ── Stats cards (admin) ─────────────────────────────────────── */
+  .stat-card {
+    border-radius: var(--card-radius) !important;
+    box-shadow: var(--shadow-soft) !important;
+  }
+  
+  .stat-card .stat-number {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  
+  /* ── Table ───────────────────────────────────────────────────── */
+  .table th {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #6c757d;
+  }
+  
+  .table td {
+    vertical-align: middle;
+  }
+  
+  /* ── Badges ──────────────────────────────────────────────────── */
+  .badge {
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  
+  /* Priority-specific badge colours using Bootstrap opacity pattern */
+  .priority-high   { background-color: rgba(220, 53, 69, 0.12) !important; color: #b02a37 !important; }
+  .priority-medium { background-color: rgba(255, 193, 7, 0.18) !important; color: #9a6700 !important; }
+  .priority-low    { background-color: rgba(108, 117, 125, 0.12) !important; color: #495057 !important; }
+  
+  /* ── Progress bars ───────────────────────────────────────────── */
+  .progress {
+    border-radius: 4px;
+    background-color: #e3e7ef;
+  }
+  
+  /* ── Forms ───────────────────────────────────────────────────── */
+  .form-control,
+  .form-select {
+    border-radius: 8px;
+    border-color: #ced4da;
+    font-size: 0.9rem;
+  }
+  
+  .form-control:focus,
+  .form-select:focus {
+    border-color: #86b7fe;
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+  }
+  
+  .modal-content {
+    border-radius: var(--card-radius);
+    border: none;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+  }
+  
+  /* ── Filter bar ─────────────────────────────────────────────── */
+  .filter-bar {
+    background: #fff;
+    border-radius: var(--card-radius);
+    padding: 0.85rem 1rem;
+    box-shadow: var(--shadow-soft);
+    margin-bottom: 1.25rem;
+  }
+  
+  /* ── Nav tabs ────────────────────────────────────────────────── */
+  .nav-tabs .nav-link {
+    font-weight: 600;
+    color: #6c757d;
+    border-radius: 8px 8px 0 0;
+  }
+  
+  .nav-tabs .nav-link.active {
+    color: var(--brand-blue);
+  }
+  
+  /* ── Event seat badge ────────────────────────────────────────── */
+  .seat-badge {
+    font-size: 0.75rem;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-weight: 600;
+  }
+  
+  /* ── Empty state ─────────────────────────────────────────────── */
+  .empty-state {
+    padding: 3rem 1rem;
+    text-align: center;
+    color: #adb5bd;
+  }
+  
+  .empty-state i {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 0.75rem;
+  }
+  
+  /* ── Loading spinner wrapper ─────────────────────────────────── */
+  .loading-state {
+    padding: 3rem;
+    text-align: center;
+  }
+  
+  /* ── Admin distinct colour override for buttons ──────────────── */
+  .admin-accent { color: var(--brand-red) !important; }
+  
+  /* ── Responsive ──────────────────────────────────────────────── */
+  @media (max-width: 576px) {
+    .card-body { padding: 0.9rem; }
+    .stat-card .stat-number { font-size: 1.6rem; }
+    main.container-fluid { padding-left: 0.75rem; padding-right: 0.75rem; }
+  }
+  
