@@ -1,0 +1,82 @@
+{
+  "notices": [
+    {
+      "id": 1,
+      "title": "Mid-Term Examination Schedule — Fall 2025",
+      "category": "Academic",
+      "description": "Mid-term examinations will be held from 20th to 25th October 2025.",
+      "postedBy": "Registrar Office",
+      "date": "2025-10-01",
+      "priority": "High",
+      "status": "published",
+      "targetAudience": "Students"
+    },
+    {
+      "id": 2,
+      "title": "Annual Sports Gala Registration Open",
+      "category": "Sports",
+      "description": "Registration for the Annual Sports Gala is now open.",
+      "postedBy": "Sports Department",
+      "date": "2025-10-03",
+      "priority": "Medium",
+      "status": "published",
+      "targetAudience": "All"
+    },
+    {
+      "id": 3,
+      "title": "Guest Lecture on Machine Learning",
+      "category": "Events",
+      "description": "Dr. Ayesha Khalid from LUMS will deliver a guest lecture.",
+      "postedBy": "CS Department",
+      "date": "2025-10-05",
+      "priority": "Medium",
+      "status": "published",
+      "targetAudience": "Students"
+    },
+    {
+      "id": 4,
+      "title": "Need-Based Scholarship Applications Open",
+      "category": "Admin",
+      "description": "Need-based scholarship applications are now open.",
+      "postedBy": "Financial Aid Office",
+      "date": "2025-10-06",
+      "priority": "Low",
+      "status": "published",
+      "targetAudience": "Students"
+    },
+    {
+      "id": 5,
+      "title": "Campus Maintenance — Lab Block Closure",
+      "category": "Admin",
+      "description": "Lab block closed Saturday for maintenance.",
+      "postedBy": "Facilities Management",
+      "date": "2025-10-07",
+      "priority": "Low",
+      "status": "published",
+      "targetAudience": "Faculty"
+    },
+    {
+      "title": "Career Fare",
+      "category": "Academic",
+      "description": "A bleeding edge seminar about seemless AI integration into various digital freelance work accross all core domains, exclusively by Dr. Hamza Shahid, co-presenter: Dr. Omar Ajmal.",
+      "postedBy": "Dr. Hamza Shaid",
+      "date": "2026-06-14",
+      "priority": "High",
+      "targetAudience": "Students",
+      "status": "published",
+      "id": 7
+    },
+    {
+      "title": "ML Hackathon",
+      "category": "Academic",
+      "description": "A cutting edge Machine Learning hackathone. It is not a normal \"solve a business problem Hackathone,\" but a deep dive into AI reseearch industry tackeling bleeding edge mathematical and statistical model, creating new ML techniques, by Dr. Hamza Shahid.",
+      "postedBy": "Dr. Omar Nazeer",
+      "date": "2026-06-14",
+      "priority": "High",
+      "targetAudience": "Faculty",
+      "status": "draft",
+      "id": 8
+    }
+  ],
+  "events": []
+}

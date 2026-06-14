@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚡ UniSphere | Event Hub</title>
+    <!-- Bootstrap 5 + Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Custom Dark Theme -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-dark text-light">
+
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">
+                <i class="bi bi-calendar-event-fill me-2"></i>UniSphere · Event Hub
+            </a>
+            <div class="ms-auto">
+                <a href="admin.html" class="btn btn-outline-light btn-sm">
+                    <i class="bi bi-shield-lock"></i> Admin Panel
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-5">
+        <div class="row align-items-center mb-4">
+            <div class="col">
+                <h2 class="fw-bold"><i class="bi bi-calendar-week text-warning"></i> Latest Events</h2>
+                <p class="text-light-50">Browse campus events — filter by category</p>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-5">
+                <label class="form-label fw-semibold"><i class="bi bi-funnel"></i> Filter by Category</label>
+                <select id="filter-category" class="form-select bg-dark text-light">
+                    <option value="All">📌 All Categories</option>
+                    <option value="Academic">🎓 Academic</option>
+                    <option value="Events">📅 Events</option>
+                    <option value="Sports">🏆 Sports</option>
+                    <option value="Admin">📋 Admin</option>
+                </select>
+            </div>
+            <div class="col-md-7 d-flex justify-content-md-end align-items-end">
+                <div class="text-muted small">✨ Published events only — realtime updates</div>
+            </div>
+        </div>
+
+        <div id="loading-spinner" class="text-center py-5 d-none">
+            <div class="spinner-border text-warning" role="status"></div>
+            <p class="mt-2 text-muted">Loading events...</p>
+        </div>
+        <div id="error-banner" class="alert alert-danger d-none" role="alert"></div>
+        
+        <div id="event-list" class="row g-4"></div>
+    </main>
+
+    <footer class="border-top mt-5 py-4 text-center small">
+        <span>© 2025 UniSphere — University Event Finder | SP26 Capstone</span>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

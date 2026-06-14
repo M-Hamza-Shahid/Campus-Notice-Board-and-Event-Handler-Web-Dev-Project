@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚙️ Admin Control | Notice Manager</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-dark text-light">
+
+    <nav class="navbar navbar-dark bg-black sticky-top border-bottom border-warning">
+        <div class="container">
+            <span class="navbar-brand fw-bold"><i class="bi bi-shield-lock-fill me-2"></i>Admin Control Suite</span>
+            <div>
+                <a href="index.html" class="btn btn-outline-warning btn-sm">
+                    <i class="bi bi-eye"></i> User Panel
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-4">
+        <!-- Stats Row -->
+        <div class="row g-3 mb-4">
+            <div class="col-md-3"><div class="card text-bg-dark shadow border-warning"><div class="card-body"><h6 class="card-title text-warning"><i class="bi bi-files"></i> Total Notices</h6><h2 class="display-6" id="stat-total">0</h2></div></div></div>
+            <div class="col-md-3"><div class="card text-bg-dark shadow border-warning"><div class="card-body"><h6 class="card-title text-warning"><i class="bi bi-check-circle"></i> Published</h6><h2 class="display-6" id="stat-published">0</h2></div></div></div>
+            <div class="col-md-3"><div class="card text-bg-dark shadow border-warning"><div class="card-body"><h6 class="card-title text-warning"><i class="bi bi-pencil"></i> Draft</h6><h2 class="display-6" id="stat-draft">0</h2></div></div></div>
+            <div class="col-md-3"><div class="card text-bg-dark shadow border-warning"><div class="card-body"><h6 class="card-title text-warning"><i class="bi bi-exclamation-triangle"></i> High Priority</h6><h2 class="display-6" id="stat-high">0</h2></div></div></div>
+        </div>
+        
+        <!-- Category Breakdown -->
+        <div class="card bg-dark border-warning shadow mb-4">
+            <div class="card-header bg-black text-warning fw-semibold">📊 Category distribution</div>
+            <div class="card-body" id="cat-breakdown"></div>
+        </div>
+
+        <!-- CREATE FORM -->
+        <div class="card bg-dark border-warning shadow mb-4">
+            <div class="card-header bg-black text-warning fw-semibold"><i class="bi bi-plus-circle"></i> Create New Notice</div>
+            <div class="card-body">
+                <form id="create-form">
+                    <div class="row g-3">
+                        <div class="col-md-6"><label class="text-warning">Title *</label><input type="text" class="form-control bg-dark text-light" id="c-title"><div class="invalid-feedback" id="c-err-title"></div></div>
+                        <div class="col-md-6"><label class="text-warning">Category *</label><select class="form-select bg-dark text-light" id="c-category"><option value="">-- Select --</option><option>Academic</option><option>Events</option><option>Sports</option><option>Admin</option></select><div class="invalid-feedback" id="c-err-category"></div></div>
+                        <div class="col-12"><label class="text-warning">Description *</label><textarea class="form-control bg-dark text-light" id="c-description" rows="2"></textarea><div class="invalid-feedback" id="c-err-description"></div></div>
+                        <div class="col-md-4"><label class="text-warning">Posted By *</label><input type="text" class="form-control bg-dark text-light" id="c-postedBy"><div class="invalid-feedback" id="c-err-postedBy"></div></div>
+                        <div class="col-md-4"><label class="text-warning">Date *</label><input type="date" class="form-control bg-dark text-light" id="c-date"><div class="invalid-feedback" id="c-err-date"></div></div>
+                        <div class="col-md-4"><label class="text-warning">Priority</label><select class="form-select bg-dark text-light" id="c-priority"><option>Low</option><option selected>Medium</option><option>High</option></select></div>
+                        <div class="col-md-6"><label class="text-warning">Target Audience</label><select class="form-select bg-dark text-light" id="c-targetAudience"><option>All</option><option>Students</option><option>Faculty</option><option>Staff</option></select></div>
+                        <div class="col-md-6"><label class="text-warning">Status</label><select class="form-select bg-dark text-light" id="c-status"><option value="published">Published</option><option value="draft">Draft</option></select></div>
+                        <div class="col-12"><button type="submit" class="btn btn-warning text-dark fw-bold"><i class="bi bi-save"></i> Create Notice</button></div>
+                    </div>
+                    <div id="create-msg" class="d-none mt-3"></div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Notices Table -->
+        <div class="card bg-dark border-warning shadow">
+            <div class="card-header bg-black text-warning fw-semibold d-flex justify-content-between"><span><i class="bi bi-table"></i> All Notices</span><span class="badge bg-warning text-dark">Full CRUD</span></div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-dark table-hover align-middle mb-0">
+                        <thead><tr><th>ID</th><th>Title</th><th>Category</th><th>Posted By</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead>
+                        <tbody id="admin-notice-list"><tr><td colspan="7" class="text-center py-4 text-muted">Loading...</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- EDIT MODAL -->
+    <div class="modal fade" id="editModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content bg-dark text-light border-warning">
+                <div class="modal-header bg-black border-warning"><h5 class="modal-title text-warning"><i class="bi bi-pencil-square"></i> Edit Notice</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+                <div class="modal-body">
+                    <form id="edit-form">
+                        <div class="row g-2">
+                            <div class="col-md-6"><label class="text-warning">Title</label><input type="text" class="form-control bg-dark text-light" id="e-title"></div>
+                            <div class="col-md-6"><label class="text-warning">Category</label><select class="form-select bg-dark text-light" id="e-category"><option>Academic</option><option>Events</option><option>Sports</option><option>Admin</option></select></div>
+                            <div class="col-12"><label class="text-warning">Description</label><textarea class="form-control bg-dark text-light" id="e-description" rows="2"></textarea></div>
+                            <div class="col-md-3"><label class="text-warning">Posted By</label><input class="form-control bg-dark text-light" id="e-postedBy"></div>
+                            <div class="col-md-3"><label class="text-warning">Date</label><input type="date" class="form-control bg-dark text-light" id="e-date"></div>
+                            <div class="col-md-3"><label class="text-warning">Priority</label><select class="form-select bg-dark text-light" id="e-priority"><option>Low</option><option>Medium</option><option>High</option></select></div>
+                            <div class="col-md-3"><label class="text-warning">Target Audience</label><select class="form-select bg-dark text-light" id="e-targetAudience"><option>All</option><option>Students</option><option>Faculty</option><option>Staff</option></select></div>
+                            <div class="col-md-6"><label class="text-warning">Status</label><select class="form-select bg-dark text-light" id="e-status"><option value="published">Published</option><option value="draft">Draft</option></select></div>
+                        </div>
+                        <div id="edit-error" class="alert alert-danger mt-3 d-none"></div>
+                        <div class="mt-4 d-flex justify-content-end gap-2"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-warning text-dark fw-bold">Save Changes</button></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DELETE MODAL -->
+    <div class="modal fade" id="deleteModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content bg-dark text-light border-warning">
+                <div class="modal-header bg-black"><h5 class="modal-title text-danger">⚠️ Confirm Deletion</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+                <div class="modal-body"><p>Permanently delete this notice?</p><div id="delete-error" class="alert alert-warning d-none"></div></div>
+                <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button><button type="button" class="btn btn-danger" id="confirm-delete">Yes, Delete</button></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
